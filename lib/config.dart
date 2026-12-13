@@ -9,9 +9,9 @@ const kLogoFont = 'EncodeSans';
 const kFixedTitle = '';
 
 /// Un título fijo distinto para cada pantalla con credencial (no son editables).
-const kTitleDni = 'DNI Digital - $kFixedTitle';
-const kTitleDetail = 'DNI Digital - $kFixedTitle';
-const kTitleLicense = 'Licencia Nacional deConducir - $kFixedTitle';
+const kTitleDni = 'DNI Digital  $kFixedTitle';
+const kTitleDetail = 'DNI Digital  $kFixedTitle';
+const kTitleLicense = 'Licencia Nacional de Conducir $kFixedTitle';
 const kDefaultName = 'Ejemplo maqueta';
 const kDefaultValue = 'Ejemplo';
 const kDefaultDocLabel = 'Maqueta';
