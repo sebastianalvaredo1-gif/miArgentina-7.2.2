@@ -112,7 +112,7 @@ class BrandBar extends StatelessWidget {
                           fontVariations: [FontVariation('wght', 500)],
                         ),
                       ),
-                      TextSpan(text: 'Maqueta'),
+                      TextSpan(text: 'Argentina'),
                     ],
                   ),
                 ),
