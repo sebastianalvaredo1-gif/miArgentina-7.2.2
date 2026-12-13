@@ -421,10 +421,22 @@ class _MaquetaBottomBarState extends State<MaquetaBottomBar> {
     if (tab == 2) nav.push(instantRoute((_) => PhonesPage(store: widget.store)));
   }
 
+    Future<void> _abrirWhatsApp() async {
+    final uri = Uri.parse(
+        'https://wa.me/5491139101010?text=${Uri.encodeComponent('¡Hola! Quiero hacerte una consulta.')}');
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
   void _onTina() {
     _taps++;
     _tapTimer?.cancel();
-    _tapTimer = Timer(const Duration(seconds: 2), () => _taps = 0);
+    // 1 toque suelto (sin más toques en 0,8 s) abre WhatsApp; 4 toques abren el menú oculto.
+    _tapTimer = Timer(const Duration(milliseconds: 800), () {
+      if (_taps == 1) _abrirWhatsApp();
+      _taps = 0;
+    });
     if (_taps >= 4) {
       _taps = 0;
       _tapTimer?.cancel();
@@ -433,43 +445,3 @@ class _MaquetaBottomBarState extends State<MaquetaBottomBar> {
       );
     }
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
-      ),
-      child: SafeArea(
-        child: Row(
-          children: [
-            _NavItem(
-              icon: Icons.home,
-              label: 'Inicio',
-              selected: widget.current == 0,
-              onTap: () => _go(0),
-            ),
-            _NavItem(
-              icon: Icons.article,
-              label: 'Novedades',
-              selected: widget.current == 1,
-              onTap: () => _go(1),
-            ),
-            _NavItem(
-              icon: Icons.phone_in_talk,
-              label: 'Teléfonos',
-              selected: widget.current == 2,
-              onTap: () => _go(2),
-            ),
-            _NavItem(
-              icon: Icons.face,
-              label: 'Tina',
-              onTap: _onTina,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
