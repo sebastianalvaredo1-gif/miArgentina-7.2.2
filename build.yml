@@ -1,0 +1,110 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verificar archivos de lib
+        run: |
+          # archivo:texto que debe contener
+          CHECKS="main.dart:class MaquetaApp
+          config.dart:String formatNow
+          store.dart:class AppStore
+          widgets.dart:class MaquetaBottomBar
+          start_page.dart:class StartPage
+          documents_page.dart:class DocumentsPage
+          home_page.dart:class HomePage
+          detail_page.dart:class DetailPage
+          license_page.dart:class DriverLicensePage
+          admin_page.dart:class _AdminPageState
+          tile_icons.dart:class _TileIcon
+          common_ui.dart:class SubPage
+          profile_page.dart:class ProfilePage
+          vehicles_page.dart:class VehiclesPage
+          work_page.dart:class WorkPage
+          health_page.dart:class HealthPage
+          payments_page.dart:class PaymentsPage
+          procedures_page.dart:class ProceduresPage
+          appointments_page.dart:class AppointmentsPage
+          children_page.dart:class ChildrenPage
+          news_page.dart:class NewsPage
+          phones_page.dart:class PhonesPage"
+          echo "Archivos en lib/:"
+          ls -l lib || true
+          FAIL=""
+          while IFS=: read -r F A; do
+            F=$(echo "$F" | xargs)
+            if [ ! -f "lib/$F" ]; then
+              FAIL="$FAIL | FALTA lib/$F"
+            elif ! grep -q "$A" "lib/$F"; then
+              FAIL="$FAIL | lib/$F esta incompleto o viejo (no tiene: $A)"
+            elif [ "$F" != "main.dart" ] && ! head -n 3 "lib/$F" | grep -q "part of 'main.dart'"; then
+              FAIL="$FAIL | lib/$F no empieza con part of 'main.dart'"
+            fi
+          done <<< "$CHECKS"
+          if [ -n "$FAIL" ]; then
+            echo "ERROR: $FAIL"
+            exit 1
+          fi
+          echo "OK: los 22 archivos estan completos"
+          wc -l lib/*.dart
+          git log -1 --format="Commit compilado: %h %s (%cd)"
+
+      - name: Mantener la misma firma entre compilaciones
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      - name: Generar proyecto Android y copiar el código
+        run: |
+          flutter create --platforms=android --project-name maqueta_dni --org com.maqueta.dni app
+          rm -rf app/lib app/test app/pubspec.yaml
+          cp -r lib app/lib
+          cp pubspec.yaml app/pubspec.yaml
+          sed -i 's/android:label="[^"]*"/android:label="DNI Maqueta"/' app/android/app/src/main/AndroidManifest.xml
+          F=app/android/app/build.gradle.kts
+          [ -f "$F" ] || F=app/android/app/build.gradle
+          sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' "$F"
+          grep -n -A4 "lint {" "$F"
+
+      - name: Tipografia del logo (Encode Sans)
+        run: |
+          mkdir -p app/assets/fonts
+          if curl -fsSL --retry 3 -o app/assets/fonts/EncodeSans.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/encodesans/EncodeSans%5Bwdth%2Cwght%5D.ttf"; then
+            printf '\n  fonts:\n    - family: EncodeSans\n      fonts:\n        - asset: assets/fonts/EncodeSans.ttf\n' >> app/pubspec.yaml
+            echo "Encode Sans instalada"
+          else
+            echo "No se pudo bajar Encode Sans: el logo usa Roboto"
+          fi
+
+      - name: Dependencias
+        working-directory: app
+        run: flutter pub get
+
+      - name: Compilar APK
+        working-directory: app
+        run: flutter build apk --release
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: maqueta-dni-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
