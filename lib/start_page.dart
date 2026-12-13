@@ -276,7 +276,7 @@ class StartPage extends StatelessWidget {
                                               fontVariations: [FontVariation('wght', 500)],
                                             ),
                                           ),
-                                          TextSpan(text: 'Argentina),
+                                          TextSpan(text: 'Argentina'),
                                         ],
                                       ),
                                     ),
