@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       nombre_app:
-        description: 'Nombre de la app (el que se ve debajo del icono)'
+        description: 'Mi Argentina'
         required: false
         default: 'DNI Maqueta'
 
