@@ -12,9 +12,9 @@ const kFixedTitle = 'SIN VALIDEZ LEGAL';
 const kDefaultUrl = 'https://www.anthropic.com';
 
 /// Un título fijo distinto para cada pantalla con credencial (no son editables).
-const kTitleDni = 'EJEMPLO 1 - $kFixedTitle';
-const kTitleDetail = 'EJEMPLO 2 - $kFixedTitle';
-const kTitleLicense = 'EJEMPLO 3 - $kFixedTitle';
+const kTitleDni = 'DNI Digital $kFixedTitle';
+const kTitleDetail = 'DNI Digital $kFixedTitle';
+const kTitleLicense = 'Liciencia Nacional de Conducir $kFixedTitle';
 const kDefaultName = 'Ejemplo maqueta';
 const kDefaultValue = 'Ejemplo';
 const kDefaultDocLabel = 'Maqueta';
