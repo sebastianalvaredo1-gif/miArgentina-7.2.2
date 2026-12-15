@@ -6,20 +6,20 @@ const kFont = 'Roboto';
 
 /// Tipografía del logo "miMaqueta" (se descarga en la compilación; si no está, usa Roboto).
 const kLogoFont = 'EncodeSans';
-const kFixedTitle = 'SIN VALIDEZ LEGAL';
+const kFixedTitle = '';
 
 /// Nombre del logo: parte celeste + parte azul. Cambiando esto se cambia en TODAS las pantallas.
 const kLogoMi = 'mi';
-const kLogoName = 'Maqueta';
+const kLogoName = 'Argentina;
 const kLogoFull = '$kLogoMi$kLogoName';
 
 /// Página que se abre por defecto en los enlaces editables desde Tina.
 const kDefaultUrl = 'https://www.anthropic.com';
 
 /// Un título fijo distinto para cada pantalla con credencial (no son editables).
-const kTitleDni = 'EJEMPLO 1 - $kFixedTitle';
-const kTitleDetail = 'EJEMPLO 2 - $kFixedTitle';
-const kTitleLicense = 'EJEMPLO 3 - $kFixedTitle';
+const kTitleDni = 'DNI Digital $kFixedTitle';
+const kTitleDetail = 'DNI Digital $kFixedTitle';
+const kTitleLicense = 'Licencia Nacional de Conducir $kFixedTitle';
 const kDefaultName = 'Ejemplo maqueta';
 const kDefaultValue = 'Ejemplo';
 const kDefaultDocLabel = 'Maqueta';
