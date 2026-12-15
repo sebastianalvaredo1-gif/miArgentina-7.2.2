@@ -3,7 +3,7 @@
 part of 'main.dart';
 
 const Color _kInk = Color(0xFF212121);
-const String kAppVersion = '1.0.0';
+const String kAppVersion = '7.2.2';
 
 // Claves para señalar elementos del Inicio durante el recorrido guiado.
 final GlobalKey kTourMenuKey = GlobalKey(debugLabel: 'tourMenu');
