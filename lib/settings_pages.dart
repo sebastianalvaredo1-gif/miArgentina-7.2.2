@@ -641,7 +641,7 @@ class _TourOverlay extends StatefulWidget {
 class _TourOverlayState extends State<_TourOverlay> {
   static const _steps = [
     ('Personalizá tu App', 'Suscribí los servicios que querés ver y asociá a tus hijos menores'),
-    ('miMaqueta es tu identidad digital', 'Por eso mantené tu perfil siempre actualizado'),
+    ('Mi Argentina es tu identidad digital', 'Por eso mantené tu perfil siempre actualizado'),
     ('Tu DNI digital y el de tus hijos', 'Solicitalos en Mis Documentos y llevalos en tu teléfono'),
     ('¿Tenés consultas?', 'Chateá con Tina'),
   ];
