@@ -1,0 +1,174 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      nombre_app:
+        description: 'Nombre de la app (el que se ve debajo del icono)'
+        required: false
+        default: 'DNI Maqueta'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verificar archivos de lib
+        run: |
+          # archivo:texto que debe contener
+          CHECKS="main.dart:class MaquetaApp
+          config.dart:String formatNow
+          store.dart:class AppStore
+          widgets.dart:class MaquetaBottomBar
+          start_page.dart:class StartPage
+          documents_page.dart:class DocumentsPage
+          home_page.dart:class HomePage
+          detail_page.dart:class DetailPage
+          license_page.dart:class DriverLicensePage
+          admin_page.dart:class _AdminPageState
+          tile_icons.dart:class _TileIcon
+          common_ui.dart:class SubPage
+          profile_page.dart:class ProfilePage
+          vehicles_page.dart:class VehiclesPage
+          work_page.dart:class WorkPage
+          health_page.dart:class HealthPage
+          payments_page.dart:class PaymentsPage
+          procedures_page.dart:class ProceduresPage
+          appointments_page.dart:class AppointmentsPage
+          children_page.dart:class ChildrenPage
+          news_page.dart:class NewsPage
+          phones_page.dart:class PhonesPage
+          login_page.dart:class WelcomePage
+          menu_page.dart:class MenuPage
+          settings_pages.dart:class SecurityPage"
+          echo "Archivos en lib/:"
+          ls -l lib || true
+          FAIL=""
+          while IFS=: read -r F A; do
+            F=$(echo "$F" | xargs)
+            if [ ! -f "lib/$F" ]; then
+              FAIL="$FAIL | FALTA lib/$F"
+            elif ! grep -q "$A" "lib/$F"; then
+              FAIL="$FAIL | lib/$F esta incompleto o viejo (no tiene: $A)"
+            elif [ "$F" != "main.dart" ] && ! head -n 3 "lib/$F" | grep -q "part of 'main.dart'"; then
+              FAIL="$FAIL | lib/$F no empieza con part of 'main.dart'"
+            fi
+          done <<< "$CHECKS"
+          if [ -n "$FAIL" ]; then
+            echo "ERROR: $FAIL"
+            exit 1
+          fi
+          echo "OK: los 25 archivos estan completos"
+          wc -l lib/*.dart
+          git log -1 --format="Commit compilado: %h %s (%cd)"
+
+      - name: Mantener la misma firma entre compilaciones
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      - name: Generar proyecto Android y copiar el código
+        env:
+          NOMBRE_APP: ${{ inputs.nombre_app }}
+        run: |
+          flutter create --platforms=android --project-name maqueta_dni --org com.maqueta.dni app
+          rm -rf app/lib app/test app/pubspec.yaml
+          cp -r lib app/lib
+          cp pubspec.yaml app/pubspec.yaml
+          NOMBRE="${NOMBRE_APP:-DNI Maqueta}"
+          NOMBRE=$(printf '%s' "$NOMBRE" | tr -d '&<>"\\')
+          NOMBRE_ESC=$(printf '%s' "$NOMBRE" | sed 's/[&/\\]/\\&/g')
+          echo "Nombre de la app: $NOMBRE"
+          sed -i "s/android:label=\"[^\"]*\"/android:label=\"$NOMBRE_ESC\"/" app/android/app/src/main/AndroidManifest.xml
+          F=app/android/app/build.gradle.kts
+          [ -f "$F" ] || F=app/android/app/build.gradle
+          sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' "$F"
+          grep -n -A4 "lint {" "$F"
+
+      - name: Tipografias (Encode Sans para el logo, Barlow para el ingreso)
+        run: |
+          mkdir -p app/assets/fonts
+          : > fonts.yaml
+          RAW="https://raw.githubusercontent.com/google/fonts/main/ofl"
+          if curl -fsSL --retry 3 -o app/assets/fonts/EncodeSans.ttf "$RAW/encodesans/EncodeSans%5Bwdth%2Cwght%5D.ttf"; then
+            printf '    - family: EncodeSans\n      fonts:\n        - asset: assets/fonts/EncodeSans.ttf\n' >> fonts.yaml
+            echo "Encode Sans instalada"
+          else
+            echo "No se pudo bajar Encode Sans: el logo usa Roboto"
+          fi
+          if curl -fsSL --retry 3 -o app/assets/fonts/Barlow-Regular.ttf "$RAW/barlow/Barlow-Regular.ttf" \
+            && curl -fsSL --retry 3 -o app/assets/fonts/Barlow-Medium.ttf "$RAW/barlow/Barlow-Medium.ttf" \
+            && curl -fsSL --retry 3 -o app/assets/fonts/Barlow-SemiBold.ttf "$RAW/barlow/Barlow-SemiBold.ttf" \
+            && curl -fsSL --retry 3 -o app/assets/fonts/Barlow-Bold.ttf "$RAW/barlow/Barlow-Bold.ttf"; then
+            printf '    - family: Barlow\n      fonts:\n        - asset: assets/fonts/Barlow-Regular.ttf\n          weight: 400\n        - asset: assets/fonts/Barlow-Medium.ttf\n          weight: 500\n        - asset: assets/fonts/Barlow-SemiBold.ttf\n          weight: 600\n        - asset: assets/fonts/Barlow-Bold.ttf\n          weight: 700\n' >> fonts.yaml
+            echo "Barlow instalada"
+          else
+            echo "No se pudo bajar Barlow: el ingreso usa Roboto"
+          fi
+          if [ -s fonts.yaml ]; then
+            printf '\n  fonts:\n' >> app/pubspec.yaml
+            cat fonts.yaml >> app/pubspec.yaml
+          fi
+          tail -n 20 app/pubspec.yaml
+
+      - name: Icono de la app (si subiste icono.png)
+        run: |
+          echo "Archivos en la raiz del repo:"
+          ls -la
+          ICON=$(find . -maxdepth 2 -type f \( -iname 'icono*.png' -o -iname 'icono*.jpg' -o -iname 'icono*.jpeg' -o -iname 'icono*.webp' -o -iname 'icon.png' \) -not -path './app/*' -not -path './.git/*' | head -n 1)
+          if [ -n "$ICON" ]; then
+            echo "Icono encontrado: $ICON"
+            RES=app/android/app/src/main/res
+            rm -rf "$RES/mipmap-anydpi-v26" "$RES/mipmap-anydpi"
+            python3 -m venv /tmp/iconvenv
+            /tmp/iconvenv/bin/pip install --quiet pillow
+            /tmp/iconvenv/bin/python - "$ICON" "$RES" <<'PYEOF'
+          import sys, os
+          from PIL import Image
+          src, res = sys.argv[1], sys.argv[2]
+          im = Image.open(src).convert("RGBA")
+          w, h = im.size
+          m = min(w, h)
+          im = im.crop(((w - m) // 2, (h - m) // 2, (w - m) // 2 + m, (h - m) // 2 + m))
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for d, px in sizes.items():
+              folder = os.path.join(res, "mipmap-" + d)
+              os.makedirs(folder, exist_ok=True)
+              out = im.resize((px, px), Image.LANCZOS)
+              out.save(os.path.join(folder, "ic_launcher.png"))
+              print("escrito", folder, px)
+          PYEOF
+            echo "Icono personalizado aplicado"
+            ls -la "$RES"/mipmap-*/
+            grep -n "icon" app/android/app/src/main/AndroidManifest.xml
+          else
+            echo "NO se encontro icono.png en el repo: se usa el icono por defecto"
+          fi
+
+      - name: Dependencias
+        working-directory: app
+        run: flutter pub get
+
+      - name: Compilar APK
+        working-directory: app
+        run: flutter build apk --release
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: maqueta-dni-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
