@@ -77,10 +77,12 @@ const kExtra = <List<String>>[
   ['p_nat', 'Nacionalidad', 'Argentina', 'Mi perfil'],
   ['v_brand', 'Marca del vehículo', 'MARCA', 'Vehículos'],
   ['v_plate', 'Patente', 'AAA000', 'Vehículos'],
+  ['v_cedula', 'Número de cédula', 'AAA00000', 'Vehículos'],
   ['w_first', 'Nombre', 'Ejemplo', 'Trabajo'],
   ['w_last', 'Apellido', 'Maqueta', 'Trabajo'],
   ['w_cuil', 'CUIL', '00000000000', 'Trabajo'],
   ['s_os', 'Obra social', 'OBRA SOCIAL DE EJEMPLO', 'Salud'],
   ['n_title', 'Título', 'Prevenir incendios está en tus manos', 'Novedades'],
+  ['pas_err', 'Texto técnico del formulario de actualización', 'cURL error 60: SSL certificate problem: certificate has expired (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for https://pas-api.argentina.gob.ar/api/v1/solicitudes', 'Cobros'],
   ['n_body', 'Texto', 'El 95% de los incendios forestales los causa la actividad humana. Hacé fuego solo en áreas habilitadas.\nConocé cómo prevenirlos y consultá los contactos de emergencia locales.', 'Novedades'],
 ];
