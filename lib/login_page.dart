@@ -87,8 +87,7 @@ Widget _loginNotice() {
   return const Padding(
     padding: EdgeInsets.fromLTRB(24, 18, 24, 18),
     child: Text(
-      '$kFixedTitle\nMaqueta educativa. Tu cuenta se guarda solo en este celular '
-      '(la contraseña, cifrada) y no se envía a ningún servidor.',
+      '',
       textAlign: TextAlign.center,
       style: TextStyle(
         fontSize: 14,
