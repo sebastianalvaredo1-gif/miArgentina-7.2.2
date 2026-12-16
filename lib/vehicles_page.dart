@@ -79,7 +79,7 @@ class VehiclesPage extends StatelessWidget {
                 PillButton(
                   'Agregar servicios',
                   onTap: () => Navigator.of(context).push(
-                    instantRoute((_) => SubscribePage(store: store)),
+                    instantRoute((_) => ServicesPage(store: store)),
                   ),
                 ),
               ],
