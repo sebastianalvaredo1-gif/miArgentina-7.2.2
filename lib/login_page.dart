@@ -375,7 +375,7 @@ class _LoginPageState extends State<LoginPage>
     _eye = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 240),
-      value: 1, // contraseña oculta = ojo tachado
+      value: 0, // contraseña oculta = ojo tachado
     );
     _cuil.addListener(() => setState(() {}));
     _pass.addListener(() => setState(() {}));
@@ -392,10 +392,10 @@ class _LoginPageState extends State<LoginPage>
   void _toggleEye() {
     setState(() => _showPass = !_showPass);
     if (_showPass) {
-      _eye.reverse(); // se ve la contraseña: ojo sin tachar
-    } else {
-      _eye.forward(); // contraseña oculta: ojo tachado
-    }
+  _eye.forward();
+} else {
+  _eye.reverse();
+}
   }
 
   void _msg(String text) {
@@ -610,16 +610,53 @@ class _EyePainter extends CustomPainter {
       ..quadraticBezierTo(w * 0.5, -h * 0.17, w * 0.98, h * 0.5)
       ..quadraticBezierTo(w * 0.5, h * 1.17, w * 0.02, h * 0.5)
       ..close();
-    if (outline) {
+        if (outline) {
+      final s = w / 350;
+      canvas.save();
+      canvas.translate(w / 2, h / 2);
+      canvas.scale(s);
       final st = Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2
-        ..strokeJoin = StrokeJoin.round;
-      canvas.drawPath(eye, st);
-      canvas.drawCircle(Offset(w / 2, h / 2), h * 0.25, st);
-      canvas.drawCircle(Offset(w / 2, h / 2), h * 0.09, Paint()..color = color);
-    } else {
+        ..strokeWidth = 17
+        ..strokeJoin = StrokeJoin.miter
+        ..strokeMiterLimit = 4;
+      final p = Path()
+        ..moveTo(-160, 0)
+        ..lineTo(-100, -62)
+        ..cubicTo(-75, -88, -40, -115.5, 0, -115.5)
+        ..cubicTo(40, -115.5, 75, -88, 100, -62)
+        ..lineTo(160, 0)
+        ..lineTo(100, 62)
+        ..cubicTo(75, 88, 40, 115.5, 0, 115.5)
+        ..cubicTo(-40, 115.5, -75, 88, -100, 62)
+        ..close();
+      canvas.drawPath(p, st);
+      canvas.drawCircle(Offset.zero, 69, st);
+      if (t > 0) {
+        const a = Offset(-120, -125);
+        const b = Offset(135, 130);
+        final end = Offset.lerp(a, b, t)!;
+        canvas.drawLine(
+          a,
+          end,
+          Paint()
+            ..color = Colors.white
+            ..strokeWidth = 41
+            ..strokeCap = StrokeCap.butt,
+        );
+        canvas.drawLine(
+          a,
+          end,
+          Paint()
+            ..color = color
+            ..strokeWidth = 17
+            ..strokeCap = StrokeCap.butt,
+        );
+      }
+      canvas.restore();
+      return;    
+        } else {
       canvas.drawPath(eye, Paint()..color = color);
       canvas.drawCircle(Offset(w / 2, h / 2), h * 0.27, Paint()..color = Colors.white);
       canvas.drawCircle(Offset(w / 2, h / 2), h * 0.16, Paint()..color = color);
@@ -857,7 +894,7 @@ class _SignUpPageState extends State<SignUpPage>
     _eye = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 240),
-      value: 1, // contraseña oculta = ojo tachado
+      value: 0, // contraseña oculta = ojo tachado
     );
     _linkTap = TapGestureRecognizer()..onTap = _onLink;
     for (final c in [_cuil, _mail, _mail2, _pass]) {
@@ -895,10 +932,10 @@ class _SignUpPageState extends State<SignUpPage>
 
   void _toggleEye() {
     setState(() => _showPass = !_showPass);
-    if (_showPass) {
-      _eye.reverse();
-    } else {
-      _eye.forward();
+    if (_show) {
+  _eye.forward();
+} else {
+  _eye.reverse();
     }
   }
 
