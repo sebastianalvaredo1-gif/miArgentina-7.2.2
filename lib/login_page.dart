@@ -7,7 +7,7 @@ const Color kLoginMi = Color(0xFF73A8DC);
 const Color kLoginGrey = Color(0xFFF0F0F0);
 const Color kLoginLine = Color(0xFF6B737E);
 const String kBarlow = 'Barlow';
-const String kProjectName = 'MiProyecto';
+const String kProjectName = 'Mi Argentina';
 
 TextStyle _barlow(double size, FontWeight weight, Color color) => TextStyle(
       fontFamily: kBarlow,
