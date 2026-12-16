@@ -293,7 +293,7 @@ class MenuPage extends StatelessWidget {
                   }),
                   _item(context, Icons.smartphone, 'Suscribir servicios', () {
                     Navigator.of(context).push(
-                      instantRoute((_) => SubscribePage(store: store)),
+                      instantRoute((_) => ServicePage(store: store)),
                     );
                   }),
                   _divider(),
