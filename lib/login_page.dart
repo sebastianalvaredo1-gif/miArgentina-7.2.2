@@ -7,7 +7,7 @@ const Color kLoginMi = Color(0xFF73A8DC);
 const Color kLoginGrey = Color(0xFFF0F0F0);
 const Color kLoginLine = Color(0xFF6B737E);
 const String kBarlow = 'Barlow';
-const String kProjectName = 'MiProyecto';
+const String kProjectName = 'Mi Argentina';
 
 TextStyle _barlow(double size, FontWeight weight, Color color) => TextStyle(
       fontFamily: kBarlow,
@@ -87,8 +87,7 @@ Widget _loginNotice() {
   return const Padding(
     padding: EdgeInsets.fromLTRB(24, 18, 24, 18),
     child: Text(
-      '$kFixedTitle\nMaqueta educativa. Tu cuenta se guarda solo en este celular '
-      '(la contraseña, cifrada) y no se envía a ningún servidor.',
+      '',
       textAlign: TextAlign.center,
       style: TextStyle(
         fontSize: 14,
@@ -157,7 +156,7 @@ class WelcomePage extends StatelessWidget {
                   right: 0,
                   child: Center(
                     child: Text(
-                      '¿No tenés cuenta en Mi Maqueta?',
+                      '¿No tenés cuenta en Mi Argentina?',
                       style: _barlow(
                         16.3,
                         FontWeight.w500,
@@ -548,7 +547,7 @@ class _LoginPageState extends State<LoginPage>
                       behavior: HitTestBehavior.opaque,
                       onTap: () => ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('No disponible en la maqueta.'),
+                          content: Text('No disponible.'),
                         ),
                       ),
                       child: SizedBox(
@@ -565,7 +564,7 @@ class _LoginPageState extends State<LoginPage>
                     Container(height: 1, color: const Color(0xFFE6E6E6)),
                     const SizedBox(height: 52),
                     Text(
-                      '¿No tenés cuenta en Mi Maqueta?',
+                      '¿No tenés cuenta en Mi Argentina?',
                       style: _barlow(19.8, FontWeight.w500, const Color(0xFF212121)),
                     ),
                     const SizedBox(height: 25),
@@ -1245,7 +1244,7 @@ class _SignUpPageState extends State<SignUpPage>
           ),
           const SizedBox(height: 18),
           Text(
-            '$kProjectName es una maqueta educativa. $kFixedTitle.',
+            '',
             style: _barlow(14, FontWeight.w500, _kFormLabel),
           ),
         ],
@@ -1333,7 +1332,7 @@ class _SignUpPageState extends State<SignUpPage>
                 const SizedBox(height: 18),
                 const Center(
                   child: Text(
-                    'MAQUETA EDUCATIVA · $kFixedTitle',
+                    '',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
@@ -1401,14 +1400,7 @@ class _TermsPage extends StatelessWidget {
     return const _DocPage(
       title: 'Términos y condiciones generales',
       paragraphs: [
-        '$kProjectName es una maqueta educativa: una demostración de una aplicación '
-            'desarrollada con ayuda de inteligencia artificial. $kFixedTitle.',
-        'Al crear una cuenta aceptás que esta aplicación no es oficial, no está '
-            'vinculada a ningún organismo y no reemplaza ningún documento ni trámite real.',
-        'Tu CUIL, tu correo y tu contraseña se guardan solo en este celular, para que '
-            'puedas ingresar después (la contraseña se guarda cifrada). No se envían a '
-            'ningún servidor y no se verifican con ningún organismo. Te recomendamos usar '
-            'datos de ejemplo y no datos reales.',
+        'Error 500 (Internal Server Error)',
       ],
     );
   }
