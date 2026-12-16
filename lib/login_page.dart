@@ -389,13 +389,13 @@ class _LoginPageState extends State<LoginPage>
   }
 
   void _toggleEye() {
-    setState(() => _showPass = !_showPass);
-    if (_showPass) {
-  _eye.forward();
-} else {
-  _eye.reverse();
-}
+  setState(() => _showPass = !_showPass);
+  if (_showPass) {
+    _eye.forward();
+  } else {
+    _eye.reverse();
   }
+}
 
   void _msg(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
