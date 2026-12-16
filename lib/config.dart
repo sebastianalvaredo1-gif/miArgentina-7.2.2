@@ -10,7 +10,7 @@ const kFixedTitle = '';
 
 /// Nombre del logo: parte celeste + parte azul. Cambiando esto se cambia en TODAS las pantallas.
 const kLogoMi = 'mi';
-const kLogoName = 'Argentina;
+const kLogoName = 'Argentina';
 const kLogoFull = '$kLogoMi$kLogoName';
 
 /// Página que se abre por defecto en los enlaces editables desde Tina.
