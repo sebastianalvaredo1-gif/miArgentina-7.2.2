@@ -1207,7 +1207,7 @@ class _SignUpPageState extends State<SignUpPage>
           ),
           const SizedBox(height: 18),
           Text(
-            '$kProjectName es una maqueta educativa. $kFixedTitle.',
+            '',
             style: _barlow(14, FontWeight.w500, _kFormLabel),
           ),
         ],
