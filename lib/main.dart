@@ -37,6 +37,7 @@ part 'phones_page.dart';
 part 'login_page.dart';
 part 'menu_page.dart';
 part 'settings_pages.dart';
+part 'subscribe_services.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
