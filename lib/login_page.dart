@@ -1295,7 +1295,7 @@ class _SignUpPageState extends State<SignUpPage>
                 const SizedBox(height: 18),
                 const Center(
                   child: Text(
-                    'MAQUETA EDUCATIVA · $kFixedTitle',
+                    '',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
