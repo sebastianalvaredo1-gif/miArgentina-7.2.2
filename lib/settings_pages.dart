@@ -279,7 +279,7 @@ class _PasswordInputState extends State<_PasswordInput>
     _eye = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 240),
-      value: 1,
+      value: 0,
     );
   }
 
@@ -292,10 +292,10 @@ class _PasswordInputState extends State<_PasswordInput>
   void _toggle() {
     setState(() => _show = !_show);
     if (_show) {
-      _eye.reverse();
-    } else {
-      _eye.forward();
-    }
+  _eye.forward();
+} else {
+  _eye.reverse();
+}
   }
 
   @override
